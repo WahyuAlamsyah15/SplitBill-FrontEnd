@@ -28,8 +28,8 @@ function RegisterPage() {
 
     try {
       await register({ username, email, password });
-      // On successful registration, redirect to the verification page
-      navigate(`/verify-otp?email=${encodeURIComponent(email)}`);
+      // On successful registration, redirect to the check email page
+      navigate(`/check-email?email=${encodeURIComponent(email)}`);
     } catch (err) {
       console.error('Registration failed:', err.response?.data?.message || err.message);
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
