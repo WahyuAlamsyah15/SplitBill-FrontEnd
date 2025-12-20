@@ -25,7 +25,7 @@ apiClient.interceptors.request.use(
 
 // --- Auth Endpoints ---
 export const register = (registrationData) => apiClient.post('/auth/register', registrationData); // POST /api/auth/register
-export const verifyEmail = (email, otp) => apiClient.post(`/auth/verify-email?email=${email}&otp=${otp}`); // POST /api/auth/verify-email
+export const verifyEmail = (email, otp) => apiClient.post('/auth/verify-email', { email, otp }); // POST /api/auth/verify-email
 export const login = (loginData) => apiClient.post('/auth/login', loginData); // POST /api/auth/login
 export const logout = () => apiClient.post('/auth/logout'); // POST /api/auth/logout
 export const requestPasswordResetOtp = (email) => apiClient.post('/auth/request-password-reset', { email: email }); // POST /api/auth/request-password-reset

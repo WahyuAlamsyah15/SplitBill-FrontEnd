@@ -8,7 +8,7 @@ import Card from '../components/ui/Card';
 import { verifyEmail } from '../services/api';
 import { Loader2 } from 'lucide-react';
 
-function VerifyEmailPage() {
+function VerifyOtpPage() {
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -88,4 +88,4 @@ function VerifyEmailPage() {
   );
 }
 
-export default VerifyEmailPage;
+export default VerifyOtpPage;
