@@ -28,8 +28,8 @@ export const register = (registrationData) => apiClient.post('/auth/register', r
 export const verifyAccount = (token) => apiClient.get(`/auth/verify-account?token=${token}`); // GET /api/auth/verify-account
 export const login = (loginData) => apiClient.post('/auth/login', loginData); // POST /api/auth/login
 export const logout = () => apiClient.post('/auth/logout'); // POST /api/auth/logout
-export const requestPasswordResetOtp = (email) => apiClient.post('/auth/request-password-reset', { email: email }); // POST /api/auth/request-password-reset
-export const resetPassword = (email, otp, newPassword) => apiClient.post('/auth/reset-password', { email, otp, newPassword }); // POST /api/auth/reset-password
+export const requestPasswordReset = (email) => apiClient.post('/auth/request-password-reset', { email: email }); // POST /api/auth/request-password-reset
+export const resetPassword = (token, newPassword) => apiClient.post('/auth/reset-password', { token, newPassword }); // POST /api/auth/reset-password
 
 // --- Bill Endpoints ---
 export const getBills = () => apiClient.get('/bills'); // GET /api/bills
