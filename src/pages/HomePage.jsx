@@ -1,7 +1,7 @@
 // src/pages/HomePage.jsx
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getBills } from '../services/api';
+import { getBills, deleteBill } from '../services/api';
 import BillCard from '../components/BillCard';
 import MainLayout from '../layouts/MainLayout';
 import { Plus, Loader2 } from 'lucide-react';
@@ -28,6 +28,19 @@ function HomePage() {
 
     fetchBills();
   }, []);
+
+  const handleDeleteBill = async (billId) => {
+    if (window.confirm('Apakah Anda yakin ingin menghapus bill ini?')) {
+      try {
+        await deleteBill(billId);
+        setBills(bills.filter(b => b.id !== billId));
+        alert('Bill berhasil dihapus.');
+      } catch (err) {
+        alert('Gagal menghapus bill. Silakan coba lagi.');
+        console.error(err);
+      }
+    }
+  };
 
   const pageContent = (
     <>
@@ -60,7 +73,7 @@ function HomePage() {
       {!loading && !error && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {bills.length > 0 ? (
-            bills.map(bill => <BillCard key={bill.id} bill={bill} />)
+            bills.map(bill => <BillCard key={bill.id} bill={bill} onDelete={handleDeleteBill} />)
           ) : (
             <div className="col-span-full text-center text-gray-500 py-10">
               <h3 className="text-lg font-medium">No bills found.</h3>

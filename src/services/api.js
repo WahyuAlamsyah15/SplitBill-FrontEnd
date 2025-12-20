@@ -39,6 +39,7 @@ export const createBill = (restoId, note) => {
 };
 
 export const getBillById = (billId) => apiClient.get(`/bills/${billId}`); // GET /api/bills/{billId} -- Assuming this exists or will be added
+export const deleteBill = (billId) => apiClient.delete(`/bills/${billId}`); // DELETE /api/bills/{billId}
 
 // --- Item Endpoints ---
 export const getBillItems = (billId) => apiClient.get(`/bills/${billId}/items`); // GET /api/bills/{billId}/items
